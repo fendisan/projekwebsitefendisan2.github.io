@@ -1,0 +1,183 @@
+/* Aturan dasar dan reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Ganti font-family jika Anda menggunakan Google Fonts */
+    font-family: sans-serif; 
+}
+
+/* Mengatur latar belakang halaman */
+body {
+    background-color: #1a1a1a; /* Warna latar belakang sangat gelap */
+    color: #b89191; /* Teks berwarna putih */
+}
+
+/* Navigasi Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 50px;
+    background-color: rgba(0, 0, 0, 0.5); /* Sedikit transparan untuk header */
+    position: absolute;
+    width: 100%;
+    z-index: 10;
+}
+
+.navbar ul {
+    list-style: none;
+    display: flex;
+}
+
+.navbar ul li {
+    margin-left: 30px;
+}
+
+.navbar ul li a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: bold;
+    opacity: 0.8;
+    transition: opacity 0.3s;
+}
+
+.navbar ul li a:hover {
+    opacity: 1;
+}
+
+/* Submenu styles */
+.navbar ul li {
+    position: relative; /* untuk menempatkan submenu */
+}
+
+.submenu-toggle {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-weight: bold;
+    cursor: pointer;
+    padding: 0;
+    font-size: 1em;
+}
+
+.submenu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    background: #222;
+    padding: 6px 0;
+    min-width: 180px;
+    border-radius: 6px;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.4);
+    display: none; /* default disembunyikan */
+    z-index: 20;
+}
+
+.submenu.open {
+    display: block;
+}
+
+.submenu li {
+    margin: 0;
+    list-style: none;
+}
+
+.submenu li a {
+    display: block;
+    padding: 10px 16px;
+    color: #ffffff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.submenu li a:hover {
+    background: #333;
+}
+
+/* Hero Section (Area Utama) */
+.hero-section {
+    /* Atur gambar latar belakang di sini */
+    background: url('latar-belakang-anda.jpg') no-repeat center center/cover;
+    height: 100vh; /* Memenuhi tinggi layar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    /* Efek kegelapan (overlay) - Penting untuk membuat teks menonjol */
+    position: relative;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    /* Gradasi gelap atau warna solid gelap di atas gambar */
+    background-color: rgba(0, 0, 0, 0.6); 
+}
+
+.hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 900px;
+    padding: 20px;
+}
+
+.website-domain {
+    color: #f5f5f5;
+    font-size: 1.2em;
+    margin-bottom: 5px;
+    font-weight: 500;
+}
+
+.hero-content h1 {
+    font-size: 3.5em; /* Ukuran besar untuk judul utama */
+    font-weight: 700;
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.slogan {
+    font-size: 1.1em;
+    margin-bottom: 30px;
+    color: #cccccc;
+}
+
+/* Tombol CTA */
+.cta-button {
+    display: inline-block;
+    background-color: #ffc107; /* Warna kuning yang cerah */
+    color: #1a1a1a;
+    text-decoration: none;
+    padding: 15px 40px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.cta-button:hover {
+    background-color: #ff9800; /* Warna kuning yang sedikit lebih gelap saat di-hover */
+}
+
+/* Responsif dasar */
+@media (max-width: 768px) {
+    .navbar {
+        padding: 15px 20px;
+    }
+
+    .navbar ul {
+        display: none; /* Sembunyikan navigasi di layar kecil, Anda bisa menggantinya dengan menu burger */
+    }
+
+    .hero-content h1 {
+        font-size: 2.5em;
+    }
+
+    .cta-button {
+        padding: 12px 30px;
+    }
+}
